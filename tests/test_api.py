@@ -230,3 +230,24 @@ def test_cors_origins_parses_comma_separated_and_regex(monkeypatch: pytest.Monke
     preview_resp = client.get("/health", headers={"Origin": "https://signalreach-git-main.vercel.app"})
     assert preview_resp.status_code == 200
     assert preview_resp.headers.get("access-control-allow-origin") == "https://signalreach-git-main.vercel.app"
+
+
+def test_default_vercel_cors_allows_preflight_and_health() -> None:
+    app = create_app(settings=Settings(_env_file=None))
+    client = TestClient(app)
+
+    origin = "https://signal-reach-ai-gtm-outreach-agent.vercel.app"
+    preflight = client.options(
+        "/api/v1/outreach/stream",
+        headers={
+            "Origin": origin,
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        },
+    )
+    assert preflight.status_code == 200
+    assert preflight.headers.get("access-control-allow-origin") == origin
+
+    health_resp = client.get("/health", headers={"Origin": origin})
+    assert health_resp.status_code == 200
+    assert health_resp.headers.get("access-control-allow-origin") == origin

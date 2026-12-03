@@ -5,7 +5,7 @@ import { HeaderBar } from "./components/HeaderBar";
 import { PipelineStepper } from "./components/PipelineStepper";
 import { ResultsWorkspace, type WorkspaceTab } from "./components/ResultsWorkspace";
 import { SidebarNav, type NavSection } from "./components/SidebarNav";
-import { ApiError, gtmApi } from "./lib/api";
+import { API_BASE, ApiError, gtmApi } from "./lib/api";
 import type {
   AgentKey,
   AgentStepStatuses,
@@ -484,12 +484,16 @@ export function App() {
             {healthError && (
               <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                <div>
-                  Backend offline at <code className="font-mono">/health</code>. Start FastAPI with{" "}
-                  <code className="font-mono">
-                    uvicorn --app-dir src gtm_agent.api:app --reload
-                  </code>
-                  .
+                <div className="min-w-0 space-y-1">
+                  <div>
+                    Backend unreachable at{" "}
+                    <code className="font-mono">{API_BASE ? `${API_BASE}/health` : "/health"}</code>.
+                  </div>
+                  <div className="text-[11px] text-amber-700">
+                    If deployed on Vercel + Render: verify <code className="font-mono">VITE_API_BASE_URL</code>{" "}
+                    is your HTTPS Render URL (and redeployed on Vercel), confirm Render CORS allows this origin,
+                    or click Sync if Render free tier is waking from cold start.
+                  </div>
                 </div>
               </div>
             )}

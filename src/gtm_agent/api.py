@@ -207,11 +207,15 @@ def create_app(
     api.add_middleware(
         CORSMiddleware,
         allow_origins=cfg.cors_origins,
-        allow_origin_regex=cfg.cors_origin_regex,
-        allow_credentials=True,
+        allow_origin_regex=cfg.cors_origin_regex or None,
+        allow_credentials=False,
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    @api.get("/", tags=["system"])
+    def root() -> dict[str, str]:
+        return {"service": "SignalReach GTM API", "health": "/health", "docs": "/docs"}
 
     @api.get("/health", response_model=HealthResponse, tags=["system"])
     def health() -> HealthResponse:

@@ -51,7 +51,7 @@ class Settings(BaseSettings):
         "http://127.0.0.1:3000",
         "http://127.0.0.1:5173",
     ]
-    cors_origin_regex: str | None = None
+    cors_origin_regex: str | None = r"^https://.*\.vercel\.app$"
 
     @field_validator("cors_origins", mode="before")
     @classmethod
