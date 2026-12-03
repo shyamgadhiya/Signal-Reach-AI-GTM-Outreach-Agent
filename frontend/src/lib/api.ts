@@ -52,6 +52,16 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
     throw await parseErrorResponse(response);
   }
 
+  const contentType = response.headers.get("content-type") ?? "";
+  if (!contentType.includes("application/json")) {
+    throw new ApiError(
+      API_BASE
+        ? `Expected JSON from ${API_BASE}${path}, received '${contentType || "unknown"}'.`
+        : "VITE_API_BASE_URL is not configured for production. Set it in Vercel Environment Variables to your Render API URL.",
+      502
+    );
+  }
+
   return (await response.json()) as T;
 }
 

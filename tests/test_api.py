@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+import pytest
 from fastapi.testclient import TestClient
 
 from gtm_agent.api import create_app
@@ -214,3 +215,18 @@ def test_outreach_sse_stream_emits_live_agent_progress() -> None:
     assert completed_agents == {"company_finder", "contact_finder", "research", "email_writer"}
     assert events[-1]["progress"] == 100
     assert events[-1]["data"]["emails"][0]["company_name"] == "Acme AI"
+
+
+def test_cors_origins_parses_comma_separated_and_regex(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CORS_ORIGINS", "https://signalreach.vercel.app/, http://localhost:5173")
+    monkeypatch.setenv("CORS_ORIGIN_REGEX", r"^https://.*\.vercel\.app$")
+
+    cfg = Settings(_env_file=None)
+    assert cfg.cors_origins == ["https://signalreach.vercel.app", "http://localhost:5173"]
+
+    app = create_app(settings=cfg)
+    client = TestClient(app)
+
+    preview_resp = client.get("/health", headers={"Origin": "https://signalreach-git-main.vercel.app"})
+    assert preview_resp.status_code == 200
+    assert preview_resp.headers.get("access-control-allow-origin") == "https://signalreach-git-main.vercel.app"

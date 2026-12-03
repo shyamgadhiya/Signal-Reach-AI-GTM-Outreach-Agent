@@ -76,3 +76,23 @@ Open `http://localhost:5173`.
 .\venv\Scripts\python.exe -m pytest -v
 npm --prefix frontend run build
 ```
+
+## Deploy to Production (Render + Vercel)
+
+### 1. Deploy Backend on Render
+1. Push this repo to GitHub (already includes [render.yaml](render.yaml)).
+2. In Render Dashboard, click **New +** → **Blueprint** (or **Web Service**) and select `shyamgadhiya/Signal-Reach-AI-GTM-Outreach-Agent`.
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `uvicorn --app-dir src gtm_agent.api:app --host 0.0.0.0 --port $PORT`
+   - **Health Check Path:** `/health`
+3. Add Environment Variables in Render:
+   - `GOOGLE_API_KEY`, `GROQ_API_KEY`, `EXA_API_KEY`, `TAVILY_API_KEY`
+   - `CORS_ORIGINS` = your Vercel production URL (e.g. `https://your-project.vercel.app`) — or `CORS_ORIGIN_REGEX` = `^https://.*\.vercel\.app$` for Vercel preview deployments too.
+4. Copy your Render URL (e.g. `https://signalreach-gtm-api.onrender.com`).
+
+### 2. Deploy Frontend on Vercel
+1. In Vercel Dashboard, click **Add New...** → **Project** and import the same GitHub repository.
+2. Set **Root Directory** to `frontend` (Vercel reads [frontend/vercel.json](frontend/vercel.json) automatically).
+3. Add Environment Variable in Vercel:
+   - `VITE_API_BASE_URL` = `https://signalreach-gtm-api.onrender.com` (no trailing slash).
+4. Click **Deploy**.

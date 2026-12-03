@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import json
 import logging
 from functools import lru_cache
+from typing import Annotated, Any
 
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -41,13 +44,30 @@ class Settings(BaseSettings):
     api_rate_limit_window_seconds: float = 60.0
     rate_limit_max_wait_seconds: float = 10.0
 
-    # Frontend CORS origins (comma-separated JSON list in .env if customized)
-    cors_origins: list[str] = [
+    # Frontend CORS origins (supports JSON array or comma-separated string in Render/env)
+    cors_origins: Annotated[list[str], NoDecode] = [
         "http://localhost:3000",
         "http://localhost:5173",
         "http://127.0.0.1:3000",
         "http://127.0.0.1:5173",
     ]
+    cors_origin_regex: str | None = None
+
+    @field_validator("cors_origins", mode="before")
+    @classmethod
+    def _parse_cors_origins(cls, value: Any) -> list[str]:
+        if isinstance(value, str):
+            stripped = value.strip()
+            if not stripped:
+                return []
+            if stripped.startswith("["):
+                items = json.loads(stripped)
+            else:
+                items = stripped.split(",")
+            return [str(item).strip().rstrip("/") for item in items if str(item).strip()]
+        if isinstance(value, (list, tuple)):
+            return [str(item).strip().rstrip("/") for item in value if str(item).strip()]
+        return list(value)
 
 
 @lru_cache(maxsize=1)
