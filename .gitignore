@@ -1,0 +1,16 @@
+# Virtual environments & Python caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Secrets & local runs
+.env
+frontend/.env
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+outreach_output.json
+outreach_output.md

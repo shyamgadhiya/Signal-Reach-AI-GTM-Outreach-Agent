@@ -1,0 +1,13 @@
+langchain
+langgraph
+langchain-core
+langchain-google-genai
+langchain-groq
+langchain-exa
+langchain-tavily
+pydantic>=2.7
+pydantic-settings>=2.2
+python-dotenv>=1.0
+fastapi>=0.115
+uvicorn>=0.30
+pytest>=8.0
