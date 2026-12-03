@@ -29,7 +29,7 @@ from gtm_agent.config.agents_config import (
     TARGET_CONTACT_PERSONAS,
     get_agent_config,
 )
-from gtm_agent.config.settings import Settings, configure_logging, get_settings
+from gtm_agent.config.settings import Settings, configure_langsmith, configure_logging, get_settings
 from gtm_agent.graph import build_outreach_graph, run_outreach_pipeline, stream_outreach_pipeline
 from gtm_agent.guardrails import (
     InputGuardrailError,
@@ -182,6 +182,7 @@ def create_app(
     """Build and configure the FastAPI backend application."""
     cfg = settings or get_settings()
     configure_logging(cfg.log_level)
+    langsmith_active = configure_langsmith(cfg)
 
     runtime = _RuntimeContainer(
         settings=cfg,
@@ -227,6 +228,7 @@ def create_app(
             tavily_configured=bool(cfg.tavily_api_key),
             gemini_model=cfg.gemini_model,
             groq_model=cfg.groq_model,
+            langsmith_enabled=langsmith_active,
         )
 
     @api.get("/api/v1/options", response_model=OptionsResponse, tags=["config"])

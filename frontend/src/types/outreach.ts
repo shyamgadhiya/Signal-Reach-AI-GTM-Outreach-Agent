@@ -56,6 +56,7 @@ export interface HealthResponse {
   tavily_configured: boolean;
   gemini_model: string;
   groq_model: string;
+  langsmith_enabled?: boolean;
 }
 
 export interface AgentSummary {

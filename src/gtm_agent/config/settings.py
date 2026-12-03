@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from functools import lru_cache
 from typing import Annotated, Any
 
@@ -34,6 +35,12 @@ class Settings(BaseSettings):
     llm_timeout_seconds: int = 60
     llm_max_retries: int = 2
     log_level: str = "INFO"
+
+    # LangSmith tracing & evaluation
+    langsmith_tracing: bool = False
+    langsmith_api_key: str | None = None
+    langsmith_project: str = "signalreach-gtm"
+    langsmith_endpoint: str | None = None
 
     # Guardrails & rate limiting (sliding window)
     search_rate_limit_calls: int = 30
@@ -74,6 +81,25 @@ class Settings(BaseSettings):
 def get_settings() -> Settings:
     """Return cached runtime settings loaded from environment / .env."""
     return Settings()
+
+
+def configure_langsmith(settings: Settings | None = None) -> bool:
+    """Sync LangSmith settings from .env/Settings into process env so LangChain traces automatically."""
+    cfg = settings or get_settings()
+    if not cfg.langsmith_tracing:
+        return False
+    if not cfg.langsmith_api_key:
+        logging.getLogger("gtm_agent.settings").warning(
+            "LANGSMITH_TRACING=true but LANGSMITH_API_KEY is unset; tracing disabled."
+        )
+        return False
+
+    os.environ["LANGSMITH_TRACING"] = "true"
+    os.environ["LANGSMITH_API_KEY"] = cfg.langsmith_api_key
+    os.environ["LANGSMITH_PROJECT"] = cfg.langsmith_project
+    if cfg.langsmith_endpoint:
+        os.environ["LANGSMITH_ENDPOINT"] = cfg.langsmith_endpoint
+    return True
 
 
 def configure_logging(level: str | None = None) -> None:

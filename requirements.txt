@@ -1,6 +1,7 @@
 langchain
 langgraph
 langchain-core
+langsmith>=0.3
 langchain-google-genai
 langchain-groq
 langchain-exa

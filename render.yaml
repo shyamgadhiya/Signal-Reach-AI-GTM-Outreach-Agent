@@ -25,3 +25,9 @@ services:
         sync: false
       - key: CORS_ORIGIN_REGEX
         value: ^https://.*\.vercel\.app$
+      - key: LANGSMITH_TRACING
+        value: "false"
+      - key: LANGSMITH_API_KEY
+        sync: false
+      - key: LANGSMITH_PROJECT
+        value: signalreach-gtm

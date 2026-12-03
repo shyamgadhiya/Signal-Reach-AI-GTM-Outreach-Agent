@@ -14,7 +14,7 @@ if str(_SRC_DIR) not in sys.path:
     sys.path.insert(0, str(_SRC_DIR))
 
 from gtm_agent.config.agents_config import EMAIL_STYLES  # noqa: E402
-from gtm_agent.config.settings import configure_logging  # noqa: E402
+from gtm_agent.config.settings import configure_langsmith, configure_logging  # noqa: E402
 from gtm_agent.graph import run_outreach_pipeline  # noqa: E402
 
 
@@ -72,6 +72,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     configure_logging()
+    configure_langsmith()
     result = run_outreach_pipeline(
         target_desc=args.target,
         offering_desc=args.offering,

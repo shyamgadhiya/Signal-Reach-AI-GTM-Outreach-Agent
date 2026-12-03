@@ -96,3 +96,17 @@ npm --prefix frontend run build
 3. Add Environment Variable in Vercel:
    - `VITE_API_BASE_URL` = `https://signalreach-gtm-api.onrender.com` (no trailing slash).
 4. Click **Deploy**.
+
+### 4. LangSmith Tracing & Evaluation
+Enable live tracing by setting in `.env` (or Render Environment Variables):
+```env
+LANGSMITH_TRACING=true
+LANGSMITH_API_KEY=your-langsmith-api-key
+LANGSMITH_PROJECT=signalreach-gtm
+```
+
+Run offline deterministic evaluators or upload an evaluation experiment to LangSmith:
+```powershell
+.\venv\Scripts\python.exe evals/run_eval.py --mode local --limit 2
+.\venv\Scripts\python.exe evals/run_eval.py --mode langsmith --llm-judge
+```

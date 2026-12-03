@@ -11,6 +11,7 @@ dependencies = [
     "langchain",
     "langgraph",
     "langchain-core",
+    "langsmith>=0.3",
     "langchain-google-genai",
     "langchain-groq",
     "langchain-exa",
@@ -26,5 +27,5 @@ dependencies = [
 where = ["src"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 testpaths = ["tests"]

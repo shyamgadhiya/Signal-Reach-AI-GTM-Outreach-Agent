@@ -145,6 +145,7 @@ class HealthResponse(BaseModel):
     tavily_configured: bool
     gemini_model: str
     groq_model: str
+    langsmith_enabled: bool = False
 
 
 class AgentSummary(BaseModel):

@@ -8,7 +8,7 @@ from gtm_agent.config.agents_config import (
     get_agent_config,
     resolve_email_style_instructions,
 )
-from gtm_agent.config.settings import Settings, configure_logging, get_settings
+from gtm_agent.config.settings import Settings, configure_langsmith, configure_logging, get_settings
 
 __all__ = [
     "AGENT_CONFIGS",
@@ -16,6 +16,7 @@ __all__ = [
     "EMAIL_STYLES",
     "Settings",
     "TARGET_CONTACT_PERSONAS",
+    "configure_langsmith",
     "configure_logging",
     "get_agent_config",
     "get_settings",

@@ -117,6 +117,12 @@ export function HeaderBar({
                       <Badge variant={health.tavily_configured ? "success" : "default"}>Tavily</Badge>
                     </div>
                   </div>
+                  <div className="flex items-center justify-between rounded-xl border border-[#eceef2] bg-[#f8f9fb] px-3 py-2">
+                    <span className="text-zinc-600">LangSmith Tracing</span>
+                    <Badge variant={health.langsmith_enabled ? "success" : "default"}>
+                      {health.langsmith_enabled ? "Active" : "Off"}
+                    </Badge>
+                  </div>
                 </div>
               ) : (
                 <p className="text-xs text-rose-600">
